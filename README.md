@@ -1,6 +1,0 @@
-
-# Salesforce Account
-
-- **Platform:** Salesforce
-- **Email:** tusharkhadde06.b4266ced3ed8@agentforce.com
-- **URL:** https://orgfarm-da31d8d00e-dev-ed.develop.lightning.force.com/lightning/n/devedapp__Welcome

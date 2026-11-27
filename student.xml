@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="style.css"?>
+<students>
+    <student id="101">
+        <name>Tushar</name>
+        <department>Computer Engineering</department>
+        <year>Third Year</year>
+        <college>AISSMS IOIT</college>
+        <marks>85</marks>
+    </student>
+    <student id="102">
+        <name>Rahul</name>
+        <department>Information Technology</department>
+        <year>Second Year</year>
+        <college>AISSMS IOIT</college>
+        <marks>90</marks>
+    </student>
+</students>
+
+
+
+
+<!-- 
+
+Creating an XML Document with Proper XML Declaration, Elements, Attributes and Namespaces
+1. Aim
+To understand and describe how to create a well-formed XML (eXtensible Markup Language) document using a proper XML 
+declaration, user-defined elements, attributes and namespaces, so that data can be stored, structured and exchanged 
+across different systems in a platform-independent manner.
+2. Objectives
+•	To understand the structure and purpose of an XML document.
+•	To learn the role of the XML declaration in the prolog of a document.
+•	To study elements and attributes as the building blocks of XML data.
+•	To understand namespaces and how they prevent naming conflicts.
+•	To learn the rules of a well-formed XML document.
+•	To identify the advantages and disadvantages of using XML.
+3. Introduction
+XML is a markup language recommended by the W3C (World Wide Web Consortium) for describing and storing data.
+ Unlike HTML, which focuses on how data is displayed, XML focuses on what the data is. Tags are not predefined; 
+ the author creates custom tags that describe the data, making XML self-descriptive, extensible and readable by both humans and machines.
+4. Theory
+4.1 Structure of an XML Document
+An XML document has two main parts:
+1.	Prolog: contains the XML declaration, and optionally comments, processing instructions and a document type declaration.
+2.	Body: contains exactly one root element, which holds all the other elements.
+4.2 XML Declaration
+The XML declaration is the first line of the document and tells the parser that the file is an XML document.
+ It must appear at the very beginning, with no spaces or characters before it. It specifies:
+•	version: the XML version in use (mandatory, usually 1.0).
+•	encoding: the character set used, such as UTF-8 or UTF-16 (optional, default UTF-8).
+•	standalone: states whether the document depends on external files, with a value of yes or no (optional).
+4.3 Elements
+Elements are the fundamental building blocks of an XML document. An element consists of a start tag, content
+ and an end tag. Content may be text, other nested elements, or both. Rules for elements:
+•	Every start tag must have a matching end tag, or be a self-closing (empty) element.
+•	Elements must be properly nested; they cannot overlap.
+•	A document must have exactly one root element.
+•	Element names are case-sensitive, cannot start with a number or punctuation, and cannot contain spaces.
+•	Names should be meaningful and descriptive.
+4.4 Attributes
+Attributes provide additional information (metadata) about an element. They are written inside the start tag
+ as name-value pairs. Rules for attributes:
+•	Attribute values must always be enclosed in quotes (single or double).
+•	An attribute name cannot appear twice in the same element.
+•	Attributes cannot contain multiple values or nested structure.
+•	Attributes are commonly used for identifiers, types or properties, while main data is better stored in elements.
+4.5 Namespaces
+A namespace is a mechanism to avoid naming conflicts when elements from different XML vocabularies are combined in
+ one document. For example, a "title" element may mean a book title in one vocabulary and a job title in another. Key points:
+•	A namespace is identified by a unique URI (Uniform Resource Identifier), which acts only as a unique identifier 
+and need not point to a real web page.
+•	It is declared using the reserved attribute xmlns.
+•	A prefix can be attached to element names (for example, prefix:element) to link them to a namespace.
+•	A default namespace can be declared without a prefix, which applies to the element and all its children.
+•	Namespaces can be declared on the root element or on any individual element.
+4.6 Well-Formed Document Rules
+For an XML document to be well-formed, it must:
+•	Begin with a correct XML declaration (recommended).
+•	Have a single root element.
+•	Have all tags properly opened, closed and nested.
+•	Use quoted attribute values.
+•	Use escape codes for special characters, such as < for <, > for >, & for &, " for " and ' for '.
+4.7 Steps to Create the XML Document
+1.	Write the XML declaration on the first line.
+2.	Decide the root element that represents the whole data set.
+3.	Define child elements that represent each data item.
+4.	Add attributes to elements wherever extra information or identifiers are needed.
+5.	Declare namespaces using xmlns on the root or required elements.
+6.	Check that the document is well-formed.
+7.	Save the file with the .xml extension and open it in a browser or XML editor to validate it.
+5. Advantages of XML
+•	Platform independent: works across operating systems, languages and hardware.
+•	Human and machine readable: plain text format that is easy to understand.
+•	Self-descriptive: custom tags describe the data clearly.
+•	Extensible: new tags can be added without breaking existing applications.
+•	Separates data from presentation: data stays in XML while display is handled by CSS or XSLT.
+•	Supports data exchange: widely used in web services, configuration files and between different applications.
+•	Validation support: DTD and XML Schema ensure data correctness.
+•	Unicode support: handles multiple languages and character sets.
+•	Hierarchical structure: represents complex nested data naturally.
+6. Disadvantages of XML
+•	Verbose: repeated start and end tags increase file size.
+•	Slower processing: parsing large XML files needs more time and memory than lighter formats such as JSON.
+•	No data types by default: all content is text unless a schema defines types.
+•	Complex for simple data: namespaces, schemas and parsing add overhead for small tasks.
+•	Strict syntax: a single missing tag or quote makes the entire document invalid.
+•	Not suited for binary data: images and similar files need extra encoding.
+•	Lower readability for deeply nested data compared with modern alternatives.
+7. Applications of XML
+•	Web services such as SOAP and RSS/Atom feeds.
+•	Configuration files in software and Android layouts.
+•	Data exchange between databases and applications.
+•	Document formats such as Office Open XML (.docx), SVG and XHTML.
+•	Storing structured data such as records, catalogues and sitemaps.
+8. Conclusion
+An XML document is created with a proper XML declaration, a single root element, well-nested elements, quoted attributes 
+and namespaces that prevent naming conflicts. Following the well-formedness rules ensures the document can be correctly 
+parsed by any application. Despite being verbose, XML remains a powerful, flexible and standardized way to store 
+and exchange structured data across platforms.
+
+
+Creating and Demonstrating a WSDL Document for a Java Web Service
+1. Aim
+To understand, create and demonstrate a WSDL (Web Services Description Language) document that describes a 
+Java Web Service, so that client applications written in any language or platform can discover and invoke the service.
+2. Objectives
+•	To understand what a web service is and why it needs a formal description.
+•	To study the purpose and structure of a WSDL document.
+•	To learn the main elements of WSDL: types, message, portType, binding and service.
+•	To understand how a Java web service (JAX-WS) generates and exposes a WSDL.
+•	To demonstrate how a client uses the WSDL to consume the service.
+•	To identify the advantages and disadvantages of WSDL.
+3. Introduction
+A web service is a software component that provides functionality over a network using standard protocols 
+such as HTTP and SOAP. Since the client and the service may be built on different platforms, the client 
+needs a standard, machine-readable contract that tells it what the service offers, how to call it and 
+where it is located. This contract is the WSDL document. WSDL is an XML-based language defined by the W3C. 
+It acts as the interface definition of a web service, similar to how an interface describes a class in Java.
+4. Theory
+4.1 What is WSDL?
+WSDL stands for Web Services Description Language. It is an XML document that describes:
+•	What the service does (operations available).
+•	How to communicate with it (protocol and message format).
+•	Where it is located (endpoint address or URL).
+4.2 Structure of a WSDL Document
+A WSDL document has an abstract part (what the service does) and a concrete part (how and where it is accessed).
+Abstract part:
+Element	Purpose
+types	Defines the data types used by the messages, normally using XML Schema (XSD).
+message	Defines the data exchanged, such as input parameters and return values of an operation.
+portType	Defines the set of operations and the messages each one uses. It is the abstract interface of the service.
+Concrete part:
+Element	Purpose
+binding	Specifies the protocol (such as SOAP over HTTP) and data format used for each operation.
+service	A collection of ports (endpoints).
+port	Specifies the actual network address (URL) where the service is available.
+The root element of every WSDL document is definitions, which also declares the target namespace and other namespaces used.
+4.3 Java Web Service and JAX-WS
+In Java, web services are developed using JAX-WS (Java API for XML Web Services). It uses annotations to turn 
+an ordinary Java class into a web service:
+•	@WebService marks a class as a web service.
+•	@WebMethod marks a method as an exposed operation.
+•	@WebParam and @WebResult name the parameters and return values.
+When the service is published (for example using the Endpoint class on a local URL), the Java runtime automatically 
+generates the WSDL, which can be viewed by adding ?wsdl at the end of the service URL.
+4.4 Steps to Create and Demonstrate the WSDL
+1.	Create a Java class (service implementation) with business methods, for example an addition or greeting service.
+2.	Annotate the class with @WebService and the methods with @WebMethod.
+3.	Publish the service using an Endpoint on a URL such as a localhost address and port.
+4.	Open the service URL with ?wsdl in a browser to view the automatically generated WSDL.
+5.	Examine the generated WSDL and identify the types, messages, portType, binding and service elements.
+6.	Generate client stubs from the WSDL using the wsimport tool.
+7.	Write a client program that uses the stubs to call the service and display the result.
+8.	Verify that the client receives the correct response, which demonstrates that the WSDL correctly describes the service.
+4.5 Working Flow
+1.	The service provider publishes the WSDL.
+2.	The client obtains the WSDL from the service URL or a registry such as UDDI.
+3.	The client reads the WSDL to learn the operations, messages and endpoint.
+4.	The client sends a SOAP request message over HTTP.
+5.	The service processes the request and returns a SOAP response.
+4.6 Related Technologies
+•	SOAP: the messaging protocol used to exchange the data.
+•	UDDI: a registry where services and their WSDL can be published and discovered.
+•	XML Schema: defines the data types in the types section.
+5. Advantages of WSDL
+•	Platform and language independent: a Java service can be used by clients written in .NET, Python, PHP and others.
+•	Standardized contract: it clearly defines operations, inputs and outputs.
+•	Machine readable: tools can read it and automatically generate client code and server skeletons.
+•	Reduces development effort: tools such as wsimport and wsdl2java create stubs automatically.
+•	Supports discovery: it can be published in registries so services can be found.
+•	Protocol flexibility: it can describe services over SOAP, HTTP and other bindings.
+•	Separates interface from implementation: the implementation can change without affecting clients as long as the WSDL stays the same.
+•	Supports strong typing through XML Schema, which helps in validating data.
+6. Disadvantages of WSDL
+•	Verbose and complex: WSDL files are long and hard for humans to read and write manually.
+•	Heavy processing: XML and SOAP messaging add overhead and are slower than lightweight options such as REST with JSON.
+•	Tight coupling: any change in the service interface requires the WSDL to be updated and clients to regenerate their stubs.
+•	Steep learning curve: understanding bindings, namespaces and schemas takes effort.
+•	Limited suitability for simple services: it is excessive for small or mobile applications.
+•	Versioning is difficult: managing changes to a published contract is not easy.
+•	Interoperability issues: different tools sometimes interpret the WSDL differently.
+7. Applications
+•	Enterprise application integration.
+•	Banking, payment and travel booking services.
+•	Communication between systems built on different technologies.
+•	Legacy system integration using SOAP services.
+8. Conclusion
+WSDL is the standard XML-based contract that describes a web service through its types, messages, portType, binding 
+and service elements. In Java, JAX-WS automatically generates the WSDL from an annotated class, and clients can use 
+it to create stubs and call the service. Although WSDL and SOAP are heavier than modern REST approaches, they remain 
+valuable in enterprise environments for their strict contracts, strong typing and platform independence.
+
+
+
+
+Write a Java program to demonstrate JDBC API interfaces and classes.
+
+1. Aim
+To understand and demonstrate the JDBC (Java Database Connectivity) API by studying its core interfaces and classes, 
+and to show how a Java program connects to a database, executes SQL statements and processes results.
+2. Objectives
+•	To understand the purpose and architecture of JDBC.
+•	To study the main JDBC interfaces and classes (DriverManager, Connection, Statement, PreparedStatement, 
+CallableStatement, ResultSet, ResultSetMetaData, SQLException).
+•	To learn the types of JDBC drivers.
+•	To understand the steps involved in connecting a Java program to a database.
+•	To perform basic CRUD operations (Create, Read, Update, Delete) through JDBC.
+•	To identify the advantages and disadvantages of JDBC.
+3. Introduction
+JDBC is a standard Java API that allows Java applications to interact with relational databases such as MySQL, 
+Oracle, PostgreSQL and SQL Server. It provides a uniform set of interfaces and classes in the java.sql and javax.sql packages, 
+so the same Java code can work with different databases by changing only the driver and connection URL. JDBC acts as a bridge 
+between the Java application and the database.
+4. Theory
+4.1 JDBC Architecture
+JDBC follows a two-layer architecture:
+1.	JDBC API layer: provides the interfaces and classes used by the application programmer.
+2.	JDBC Driver layer: a database-specific implementation that translates JDBC calls into the native protocol of the database.
+The flow is: Java Application → JDBC API → JDBC Driver Manager → JDBC Driver → Database.
+4.2 Types of JDBC Drivers
+Type	Name	Description
+Type 1	JDBC-ODBC Bridge	Converts JDBC calls to ODBC calls (obsolete, removed from Java 8).
+Type 2	Native-API Driver	Uses client-side native database libraries.
+Type 3	Network Protocol Driver	Uses a middleware server to talk to the database.
+Type 4	Thin Driver	Pure Java driver that talks directly to the database. It is the most widely used.
+4.3 Core JDBC Interfaces and Classes
+Interface / Class	Purpose
+DriverManager (class)	Manages drivers and establishes a connection using a database URL, username and password.
+Driver (interface)	Implemented by each database vendor to provide driver functionality.
+Connection (interface)	Represents a session with the database; used to create statements and manage transactions (commit, rollback).
+Statement (interface)	Executes static SQL queries.
+PreparedStatement (interface)	Executes precompiled, parameterized SQL queries; faster and safer against SQL injection.
+CallableStatement (interface)	Executes stored procedures and functions in the database.
+ResultSet (interface)	Holds the data returned by a SELECT query and allows row-by-row navigation.
+ResultSetMetaData (interface)	Provides information about the columns of a ResultSet, such as names, types and count.
+DatabaseMetaData (interface)	Provides information about the database itself, such as product name, version and tables.
+SQLException (class)	Handles database access errors and SQL-related exceptions.
+4.4 Steps to Connect and Use JDBC
+1.	Import packages: import java.sql.* in the program.
+2.	Load and register the driver: load the vendor's driver class (automatic in modern JDBC 4.0 and above when the driver JAR is on the classpath).
+3.	Establish the connection: call DriverManager.getConnection() with the URL, username and password.
+4.	Create a statement: create a Statement or PreparedStatement object from the connection.
+5.	Execute the query: use executeQuery() for SELECT statements and executeUpdate() for INSERT, UPDATE and DELETE.
+6.	Process the results: iterate through the ResultSet using next() and read values with getter methods such as getInt() and getString().
+7.	Close the resources: close the ResultSet, Statement and Connection, preferably using try-with-resources.
+4.5 Methods of Statement Interfaces
+•	executeQuery(): runs a SELECT and returns a ResultSet.
+•	executeUpdate(): runs INSERT, UPDATE, DELETE or DDL and returns the number of rows affected.
+•	execute(): runs any SQL statement and returns a boolean.
+•	addBatch() / executeBatch(): runs multiple statements together for better performance.
+4.6 Transaction Management
+By default, JDBC runs in auto-commit mode. For transactions, auto-commit is turned off using setAutoCommit(false), 
+and the changes are made permanent with commit() or undone with rollback(). This preserves the ACID properties 
+(Atomicity, Consistency, Isolation, Durability).
+4.7 Program Description (Demonstration)
+The Java program to be demonstrated performs the following:
+1.	Connects to a database (for example MySQL) using DriverManager and Connection.
+2.	Creates a table such as Student(id, name, course) using Statement.
+3.	Inserts records using PreparedStatement with parameters.
+4.	Retrieves and displays all records using ResultSet.
+5.	Updates and deletes a record using executeUpdate().
+6.	Displays column details using ResultSetMetaData.
+7.	Handles errors with SQLException and closes all resources.
+The expected output is the list of student records displayed on the console after each operation, along with 
+confirmation messages showing the number of rows affected.
+5. Advantages of JDBC
+•	Database independent: the same code works with different databases by changing the driver and URL.
+•	Platform independent: being Java-based, programs run on any operating system.
+•	Simple and standard API: easy to learn and part of the core Java platform.
+•	Supports all SQL operations: queries, updates, stored procedures and transactions.
+•	Secure: PreparedStatement helps prevent SQL injection attacks.
+•	Good performance: precompiled statements and batch processing improve speed.
+•	Wide driver support: drivers exist for almost every major database.
+•	Foundation for frameworks: Hibernate, JPA and Spring JDBC are built on top of it.
+6. Disadvantages of JDBC
+•	Boilerplate code: repetitive code for connections, exception handling and closing resources.
+•	Manual resource management: forgetting to close connections causes memory and connection leaks.
+•	Tight coupling with SQL: SQL is written inside Java code, which is hard to maintain.
+•	No object-relational mapping: the programmer must manually convert table rows to Java objects.
+•	Database-specific SQL differences: vendor-specific SQL syntax can reduce portability.
+•	Checked exceptions: SQLException must be handled everywhere.
+•	Less productive for large applications compared with ORM tools.
+7. Applications
+•	Web applications connecting to backend databases.
+•	Banking, inventory and student management systems.
+•	Reporting and data processing tools.
+•	Enterprise applications using servlets and JSP.
+8. Conclusion
+JDBC provides a standard way for Java programs to communicate with relational databases through interfaces 
+such as Connection, Statement, PreparedStatement and ResultSet, with DriverManager managing the connection. 
+By following the steps of loading the driver, connecting, executing SQL and processing results, a program can 
+perform complete database operations. Although it requires more manual coding than modern ORM frameworks, 
+JDBC remains the fundamental technology for Java database connectivity.
+
+
+Create a Django application to access and display static files such as CSS and images.
+1. Aim
+To create a Django web application that accesses and displays static files such as CSS stylesheets and images, 
+and to understand how Django manages, serves and links static content in a web project.
+2. Objectives
+•	To understand the Django framework and its MVT (Model-View-Template) architecture.
+•	To learn what static files are and why they are separated from dynamic content.
+•	To study the static file settings: STATIC_URL, STATICFILES_DIRS and STATIC_ROOT.
+•	To learn how the {% load static %} tag and {% static %} tag are used in templates.
+•	To create a project and an app, and display a page styled with CSS and images.
+•	To identify the advantages and disadvantages of Django's static file handling.
+3. Introduction
+Django is a high-level, open-source Python web framework that encourages rapid development and clean design. 
+Web pages need supporting files such as CSS, JavaScript and images. These do not change per request and are called 
+static files. Django provides the django.contrib.staticfiles app, which collects and serves these files during 
+development and prepares them for deployment in production.
+4. Theory
+4.1 Django MVT Architecture
+Component	Role
+Model	Defines the data structure and handles the database.
+View	Contains the logic and decides what response to send.
+Template	The HTML page presented to the user, which can load static files.
+4.2 Static Files
+Static files are files that are served as they are, without any processing by the server. Examples: CSS stylesheets, 
+JavaScript files, images, icons and fonts. (Do not confuse them with media files, which are files uploaded by users.)
+4.3 Important Static File Settings (settings.py)
+Setting	Purpose
+INSTALLED_APPS	Must include django.contrib.staticfiles, which is present by default.
+STATIC_URL	The URL prefix used to access static files in the browser (for example, /static/).
+STATICFILES_DIRS	A list of extra folders where Django looks for static files, such as a project-level static folder.
+STATIC_ROOT	The folder where collectstatic gathers all static files for production deployment.
+4.4 Static Folder Structure
+Django finds static files in two ways:
+1.	Inside each app, in a folder named static, usually with a sub-folder named after the app (for example, app/static/app/).
+2.	Inside a project-level folder listed in STATICFILES_DIRS.
+A typical layout has sub-folders for css, images and js.
+4.5 Template Tags
+•	{% load static %} is placed at the top of the template to enable the static tag.
+•	{% static 'path/to/file' %} generates the correct URL of the file, so links remain correct even if STATIC_URL changes.
+4.6 What You Need to Install to Run the Project
+Requirement	Details
+Python	Version 3.10 or above, downloaded from python.org. Tick "Add Python to PATH" during installation.
+pip	Python's package manager, which comes with Python.
+Django	Installed using pip (pip install django). This is the only package required for this project.
+Virtual environment (recommended)	Created with the built-in venv module to keep project packages isolated.
+Code editor	VS Code or PyCharm (any one).
+Web browser	Chrome, Firefox or Edge, to view the output.
+Pillow (optional)	Needed only if you later use image upload fields in models. Not required for plain static images.
+No separate database or web server installation is needed, because Django includes SQLite and a built-in development server.
+4.7 Steps to Create and Run the Project
+1.	Install Python and confirm it with the version command in the terminal.
+2.	Create a virtual environment and activate it.
+3.	Install Django using pip.
+4.	Create the project using django-admin startproject (for example, mysite).
+5.	Create an app using python manage.py startapp (for example, myapp).
+6.	Register the app by adding its name to INSTALLED_APPS in settings.py.
+7.	Configure static settings: confirm STATIC_URL and add STATICFILES_DIRS pointing to a project-level static folder.
+8.	Create the static folders: make css and images folders and place style.css and an image file inside.
+9.	Create a template (home.html) inside the app's templates folder. Use {% load static %} at the top, link the 
+CSS with the static tag in the head section, and display the image with the static tag in an img element.
+10.	Create a view that renders the home.html template.
+11.	Map the URL: add a path in the app's urls.py and include it in the project's urls.py.
+12.	Run the server with python manage.py runserver and open http://127.0.0.1:8000/ in the browser.
+13.	Verify the output: the page should appear with the CSS styling applied and the image displayed.
+4.8 Static Files in Production
+In production, python manage.py collectstatic copies all static files into STATIC_ROOT. A web server such as 
+Nginx or a tool such as WhiteNoise then serves them efficiently. Django's built-in server serves static files 
+automatically only when DEBUG is True.
+4.9 Common Problems and Solutions
+•	CSS or image not loading: check that {% load static %} is present and the file path is correct.
+•	Static folder not detected: make sure STATICFILES_DIRS is set correctly and the server is restarted.
+•	Changes not visible: clear the browser cache with a hard refresh (Ctrl + F5).
+•	Template not found: confirm the app is listed in INSTALLED_APPS and templates are inside a folder named templates.
+5. Advantages
+•	Organized structure: static files are kept separate from the code and templates.
+•	Automatic URL generation: the static tag avoids hard-coded paths and prevents broken links.
+•	Easy development: the built-in server serves static files without extra configuration.
+•	Reusable apps: each app can carry its own static files.
+•	Production ready: collectstatic prepares all files for deployment in one step.
+•	Cache-friendly: supports versioned file names for better browser caching.
+•	Simple to learn: minimal setup and clear conventions.
+6. Disadvantages
+•	Extra configuration is needed when moving to production.
+•	Not for production serving: Django's development server should not be used for serving static files on a live site.
+•	Path errors are common for beginners, because of the specific folder structure.
+•	Manual collectstatic step must be run on every deployment.
+•	Cache issues: old files may appear after changes unless the cache is refreshed.
+•	Requires an external server (Nginx, WhiteNoise or a CDN) for efficient production performance.
+7. Applications
+•	Websites with styled pages, logos and banners.
+•	Blogs, portfolios and e-commerce sites.
+•	Admin interface styling, which itself uses Django static files.
+•	Any Django project that uses CSS, JavaScript or image assets.
+8. Conclusion
+A Django application can display CSS and images by storing them in a static folder, configuring STATIC_URL 
+and STATICFILES_DIRS, and linking them in templates with {% load static %} and {% static %}. To run the project, 
+you only need Python, pip and Django, plus a code editor and browser. This approach keeps the project organized, 
+avoids broken links and prepares the application for smooth deployment.
+ -->
