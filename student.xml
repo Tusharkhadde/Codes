@@ -17,6 +17,36 @@
     </student>
 </students>
 
+<!-- style.css
+
+students {
+    display: block;
+    background: #f2f2f2;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+student {
+    display: block;
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    border-left: 5px solid blue;
+}
+
+student::before {
+    content: "Student ID: " attr(id);
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: blue;
+}
+
+name, department, year, college, marks {
+    display: block;
+    padding: 5px;
+    color: #333;
+} -->
 
 
 
