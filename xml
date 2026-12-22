@@ -1,44 +1,22 @@
 
-Dim num1 As Double
-Dim num2 As Double
-Dim result As Double
-Dim operation As String
+Dim a As Integer = CInt(InputBox("Enter first number"))
+Dim b As Integer = CInt(InputBox("Enter second number"))
 
-Dim firstInput As String = InputBox("Enter First Number", "Calculator")
-Dim secondInput As String = InputBox("Enter Second Number", "Calculator")
+Dim op As String = InputBox("Enter operator: +, -, *, /")
 
-If Not Double.TryParse(firstInput, num1) Then
-    MsgBox("Invalid First Number")
+Dim result As Integer = 0
+
+If op = "+" Then
+    result = a + b
+ElseIf op = "-" Then
+    result = a - b
+ElseIf op = "*" Then
+    result = a * b
+ElseIf op = "/" Then
+    result = a \ b
+Else
+    MsgBox("Invalid operator")
     Return
 End If
 
-If Not Double.TryParse(secondInput, num2) Then
-    MsgBox("Invalid Second Number")
-    Return
-End If
-
-operation = InputBox("Choose Operation: +, -, *, /", "Calculator")
-
-Select Case operation
-    Case "+"
-        result = num1 + num2
-
-    Case "-"
-        result = num1 - num2
-
-    Case "*"
-        result = num1 * num2
-
-    Case "/"
-        If num2 = 0 Then
-            MsgBox("Cannot divide by zero!")
-            Return
-        End If
-        result = num1 / num2
-
-    Case Else
-        MsgBox("Invalid Operation!")
-        Return
-End Select
-
-MsgBox("Result = " & result.ToString(), "Calculator")
+MsgBox("Answer = " & result)
