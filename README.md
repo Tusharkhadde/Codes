@@ -29,19 +29,15 @@ finally:
 
 
 
-    
 Dim num1 As Double
 Dim num2 As Double
 Dim result As Double
 Dim operation As String
 
-' Input first number
 Dim firstInput As String = InputBox("Enter First Number", "Calculator")
 
-' Input second number
 Dim secondInput As String = InputBox("Enter Second Number", "Calculator")
 
-' Convert input into numbers
 If Not Double.TryParse(firstInput, num1) Then
     MessageBox.Show("Invalid First Number")
     Return
@@ -52,10 +48,8 @@ If Not Double.TryParse(secondInput, num2) Then
     Return
 End If
 
-' Select operation
 operation = InputBox("Choose Operation: +, -, *, /", "Calculator")
 
-' Calculator operations
 Select Case operation
 
     Case "+"
@@ -80,7 +74,6 @@ Select Case operation
 
 End Select
 
-' Display answer
 MessageBox.Show(
     "First Number: " & num1.ToString() & vbCrLf &
     "Second Number: " & num2.ToString() & vbCrLf &
@@ -88,4 +81,3 @@ MessageBox.Show(
     "Result: " & result.ToString(),
     "Calculator Result"
 )
-
